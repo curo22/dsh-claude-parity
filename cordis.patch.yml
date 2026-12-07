@@ -1,0 +1,24 @@
+# @local/dsh-claude-parity v1
+#
+# 单条 insert，不改任何宿主条目 —— 不像 tool-use-reminder 那样顺带 override spill-policy，
+# 这个插件只负责自己的三通道，避免与其它 bundle 的 patch 互相覆盖。
+#
+# 通道：
+#   A  systemPrompt 静态段（order 4700，排在 tool-use-reminder 的 4800 之前）
+#   B  agent/pre-step step===1 注入任务感知 notice（带图 / 硬任务时升级措辞）
+#   C  agent/turn-stopping 三种驳回，全部走 agent.steer()，每轮各自最多 1 次
+- insert:
+    - id: local-dsh-claude-parity
+      name: "@local/dsh-claude-parity"
+      inject: [systemPrompt]
+      config:
+        sectionOrder: 4700
+        outputDiscipline: true
+        thinkingDiscipline: true
+        certaintyTiers: true
+        multimodalGuard: true
+        consistencyGuard: true
+        deliveryGuard: true
+        skipSubagents: true
+        exemptChat: true
+        maxTotalSteersPerTurn: 3
