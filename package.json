@@ -1,6 +1,7 @@
-{
+﻿{
   "name": "@local/dsh-claude-parity",
   "version": "1.0.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "description": "把 Claude 的思考纪律、输出形态、多模态看图习惯做成每轮强制生效的三通道插件",
